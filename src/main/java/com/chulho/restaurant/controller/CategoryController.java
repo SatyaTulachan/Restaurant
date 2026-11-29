@@ -6,9 +6,11 @@ import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.Map;
 
 @RestController
 @RequestMapping("/api/categories")
@@ -17,9 +19,11 @@ public class CategoryController {
 
     private final CategoryService categoryService;
 
+    /** includeInactive=true is honoured for admins only. */
     @GetMapping
-    public List<Category> getAll() {
-        return categoryService.getAll();
+    public List<Category> getAll(@RequestParam(defaultValue = "false") boolean includeInactive,
+                                 Authentication auth) {
+        return categoryService.getAll(includeInactive && MenuItemController.isAdmin(auth));
     }
 
     @GetMapping("/{id}")
@@ -33,13 +37,12 @@ public class CategoryController {
     }
 
     @PutMapping("/{id}")
-    public Category update(@PathVariable Long id,@Valid @RequestBody Category category) {
+    public Category update(@PathVariable Long id, @Valid @RequestBody Category category) {
         return categoryService.update(id, category);
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> delete(@PathVariable Long id) {
-        categoryService.delete(id);
-        return ResponseEntity.noContent().build();
+    public Map<String, String> delete(@PathVariable Long id) {
+        return Map.of("result", categoryService.delete(id));
     }
 }

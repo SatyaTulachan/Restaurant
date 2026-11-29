@@ -2,5 +2,6 @@ package com.chulho.restaurant.entity;
 
 public enum TableStatus {
     AVAILABLE,
-    OCCUPIED
+    OCCUPIED,
+    AWAITING_PAYMENT
 }
