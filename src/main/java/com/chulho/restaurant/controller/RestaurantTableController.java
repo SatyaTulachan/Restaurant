@@ -1,7 +1,7 @@
 package com.chulho.restaurant.controller;
 
+import com.chulho.restaurant.dto.Dtos.TableResponse;
 import com.chulho.restaurant.entity.RestaurantTable;
-import com.chulho.restaurant.entity.TableStatus;
 import com.chulho.restaurant.service.RestaurantTableService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -19,13 +19,13 @@ public class RestaurantTableController {
     private final RestaurantTableService tableService;
 
     @GetMapping
-    public List<RestaurantTable> getAll() {
+    public List<TableResponse> getAll() {
         return tableService.getAll();
     }
 
     @GetMapping("/{id}")
-    public RestaurantTable getById(@PathVariable Long id) {
-        return tableService.getById(id);
+    public TableResponse getById(@PathVariable Long id) {
+        return tableService.getResponse(id);
     }
 
     @PostMapping
@@ -34,13 +34,14 @@ public class RestaurantTableController {
     }
 
     @PutMapping("/{id}")
-    public RestaurantTable update(@PathVariable Long id,@Valid @RequestBody RestaurantTable table) {
+    public RestaurantTable update(@PathVariable Long id, @Valid @RequestBody RestaurantTable table) {
         return tableService.update(id, table);
     }
 
-    @PatchMapping("/{id}/status")
-    public RestaurantTable updateStatus(@PathVariable Long id, @RequestParam TableStatus status) {
-        return tableService.updateStatus(id, status);
+    /** Frees a table that has no open order. Table status is otherwise driven by orders, never set by hand. */
+    @PostMapping("/{id}/release")
+    public TableResponse release(@PathVariable Long id) {
+        return tableService.release(id);
     }
 
     @DeleteMapping("/{id}")

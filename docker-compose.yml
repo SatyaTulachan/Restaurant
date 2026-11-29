@@ -23,18 +23,22 @@ services:
     environment:
       SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/restaurant_db
       DB_PASSWORD: ${DB_PASSWORD}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD}
+      APP_UPLOAD_DIR: /data/uploads
     ports:
       - "8080:8080"
+    volumes:
+      - uploads_data:/data/uploads
 
+  # nginx serves the React app and forwards /api and /uploads to the backend,
+  # so the browser only talks to one origin (no CORS, session cookie just works).
   frontend:
-    build:
-      context: ./frontend
-      args:
-        VITE_API_URL: http://localhost:8080/api
+    build: ./frontend
     depends_on:
       - backend
     ports:
-      - "3000:80"
+      - "3001:80"
 
 volumes:
   mysql_data:
+  uploads_data:

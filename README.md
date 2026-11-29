@@ -191,6 +191,9 @@ Open http://localhost:3000.
 ## CI
 
 Every push runs a GitHub Actions pipeline that tests the backend against a MySQL service container and builds the frontend and Docker images.
+
+See [RUNBOOK.md](RUNBOOK.md) for troubleshooting.
+
 ## Future Improvements
 
 - Role-based authentication (staff vs. admin)
