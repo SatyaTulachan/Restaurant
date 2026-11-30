@@ -262,3 +262,4 @@ table.t { width: 100%; border-collapse: collapse; }
 .seg button { border: 0; background: transparent; padding: 0 12px; height: 32px; cursor: pointer; font-weight: 500; color: var(--text-2); }
 .seg button + button { border-left: 1px solid var(--border); }
 .seg button.active { background: var(--text); color: #fff; }
+.brand-logo { width: 32px; height: 32px; border-radius: 8px; object-fit: contain; display: block; }
