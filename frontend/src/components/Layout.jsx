@@ -40,7 +40,7 @@ export default function Layout() {
       <div className={`scrim ${open ? "open" : ""}`} onClick={() => setOpen(false)} />
       <aside className={`sidebar ${open ? "open" : ""}`}>
         <div className="brand">
-          <div className="brand-mark">ST</div>
+          <img src="/logo.png" alt="Logo" className="brand-logo" />
           <div>
             <div className="brand-name">Sundhara Thakali</div>
             <div className="brand-sub">Restaurant management</div>

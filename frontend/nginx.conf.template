@@ -7,7 +7,9 @@ server {
   # The browser only ever talks to this origin; nginx forwards API calls to Spring Boot.
   location /api/ {
     proxy_pass ${BACKEND_URL};
-    proxy_set_header Host $host;
+    # Hosted platforms (e.g. Render) route by Host header, so send the backend's own host name.
+    proxy_set_header Host ${BACKEND_HOST};
+    proxy_ssl_server_name on;
     proxy_set_header X-Real-IP $remote_addr;
     proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
     proxy_set_header X-Forwarded-Proto $scheme;
@@ -15,6 +17,8 @@ server {
 
   location /uploads/ {
     proxy_pass ${BACKEND_URL};
+    proxy_set_header Host ${BACKEND_HOST};
+    proxy_ssl_server_name on;
   }
 
   location / {

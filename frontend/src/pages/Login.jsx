@@ -30,7 +30,7 @@ export default function Login() {
     <div className="login-wrap">
       <form className="card login-card col" style={{ gap: 16 }} onSubmit={submit}>
         <div>
-          <div className="brand-mark" style={{ marginBottom: 14 }}>ST</div>
+          <img src="/logo.png" alt="Logo" className="brand-logo" style={{ marginBottom: 14, width: 44, height: 44 }} />
           <h1>Sign in</h1>
           <p className="muted">Sundhara Thakali Chulho</p>
         </div>

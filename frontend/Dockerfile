@@ -12,6 +12,7 @@ RUN npm run build
 FROM nginx:alpine
 # nginx's entrypoint fills ${BACKEND_URL} in this template at container start.
 ENV BACKEND_URL=http://backend:8080
+ENV BACKEND_HOST=backend
 COPY nginx.conf.template /etc/nginx/templates/default.conf.template
 COPY --from=build /app/dist /usr/share/nginx/html
 EXPOSE 80
