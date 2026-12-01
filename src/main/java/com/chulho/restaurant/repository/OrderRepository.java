@@ -3,9 +3,7 @@ package com.chulho.restaurant.repository;
 import com.chulho.restaurant.entity.Order;
 import com.chulho.restaurant.entity.OrderStatus;
 import com.chulho.restaurant.entity.PaymentStatus;
-import jakarta.persistence.LockModeType;
 import org.springframework.data.jpa.repository.JpaRepository;
-import org.springframework.data.jpa.repository.Lock;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
@@ -17,9 +15,12 @@ import java.util.Optional;
 
 public interface OrderRepository extends JpaRepository<Order, Long> {
 
-    /** Row lock so concurrent edits / payments on the same order are serialised. */
-    @Lock(LockModeType.PESSIMISTIC_WRITE)
-    @Query("select o from RestaurantOrder o where o.id = :id")
+    /**
+     * Row lock so concurrent edits / payments on the same order are serialised.
+     * Native "for update" (not JPA's PESSIMISTIC_WRITE) because Hibernate emits "for update of <alias>",
+     * which MySQL-compatible databases such as TiDB reject.
+     */
+    @Query(value = "select * from orders where id = :id for update", nativeQuery = true)
     Optional<Order> findByIdForUpdate(@Param("id") Long id);
 
     /** The table's open order: not cancelled and not fully paid. */
